@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOUTHFEC/SOUTHCORP</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    background: url('https://i.postimg.cc/QVSzcSb8/bg.png');
+    background-size: 200px 200px;
+    background-repeat: repeat;
+    overflow-x: hidden;
+    color: #e0f4ff;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .box {
+    background: linear-gradient(135deg, #0a1f33, #5ea6ff);
+    border: 2px solid #b5d9ff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(94,166,255,0.4);
+    padding: 20px;
+    margin: 20px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  h1, h2 {
+    font-family: 'Alfa Slab One', cursive;
+    color: #b5d9ff;
+    margin-bottom: 10px;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Floating retro images */
+  .floating-image {
+    position: absolute;
+    width: 120px;
+    opacity: 0;
+    transform: rotate(0deg) scale(1);
+    transition: all 1s ease-out;
+  }
+
+  .floating-image.visible {
+    opacity: 1;
+    transform: rotate(var(--angle)) scale(1.05);
+  }
+
+  @keyframes fadeSlide {
+    0% { opacity: 0; transform: translateY(50px) rotate(var(--angle)); }
+    100% { opacity: 1; transform: translateY(0) rotate(var(--angle)); }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="box">
+      <h1>About Me</h1>
+      <p>Welcome to what I truly like. I like things like 70's-2000's shindigs and whatnot.</p>
+    </div>
+
+    <div class="box">
+      <h2>Pronouns</h2>
+      <p>I've hit my sack and know I'm a he/him.</p>
+    </div>
+
+    <div class="box">
+      <h2>Projects</h2>
+      <p>Astatine (Unblocked Game Site in Alpha.)<br>Morrell Project (in works on my YouTube.)<br>Murfreesboro Project</p>
+    </div>
+
+    <div class="box">
+      <h2>Interests</h2>
+      <p>I love CRT televisions, stock car racing, 70's-90's aesthetics, winter, old domains, old/retro games like Super 'Punch-Out!!', and Chuck E. Cheese's. (SPP as well)</p>
+    </div>
+
+    <div class="box">
+      <h2>Contact</h2>
+      <p>Email me at: <a href="mailto:alberthimer96@gmail.com" style="color:#fff;text-decoration:underline;">My email (i think)</a></p>
+    </div>
+  </div>
+
+  
+  <img src="https://i.postimg.cc/ykYwG2df/retro1.png" class="floating-image" style="top:5%; left:10%; --angle: -10deg;">
+  <img src="https://i.postimg.cc/ykYwG2df/retro2.png" class="floating-image" style="top:20%; right:5%; --angle: 12deg;">
+  <img src="https://i.postimg.cc/ykYwG2df/retro3.png" class="floating-image" style="bottom:15%; left:15%; --angle: -8deg;">
+  <img src="https://i.postimg.cc/ykYwG2df/retro4.png" class="floating-image" style="bottom:10%; right:10%; --angle: 15deg;">
+  <img src="https://i.postimg.cc/YGC67Nmb/retro5.png" class="floating-image" style="top:40%; left:5%; --angle: 7deg;">
+  <img src="https://i.postimg.cc/rDGxtZ1g/retro6.png" class="floating-image" style="bottom:35%; right:15%; --angle: -12deg;">
+  <img src="https://i.postimg.cc/FYxkKdvn/retro7.png" class="floating-image" style="top:60%; right:8%; --angle: 10deg;">
+  <img src="https://i.postimg.cc/Cnyx7SYc/retro8.png" class="floating-image" style="bottom:25%; left:20%; --angle: -15deg;">
+
+  <script>
+    
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      document.body.style.backgroundPosition = `${x * 100}px ${y * 100}px`;
+    });
+
+    
+    const floaters = document.querySelectorAll('.floating-image');
+    const revealImages = () => {
+      floaters.forEach(img => {
+        const rect = img.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          img.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealImages);
+    window.addEventListener('load', revealImages);
+  </script>
+</body>
+</html>
